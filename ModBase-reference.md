@@ -9,7 +9,7 @@ When a type extends ModBase, it will be automatically instantiated by HugsLib on
 Each ModBase class needs to have a unique identifier. Provide yours by overriding the ModIdentifier property. The identifier will be used in the settings XML to store your settings, so avoid spaces and special characters. You will get an exception if you provide an improper identifier.
 
 ### Logger
-The Logger property allows a mod to write identifiable messages to the console. Calling:  
+The Logger property allows a mod to write identifiable messages to the console. Error and Warning methods are also available. Calling:  
 `Logger.Message("test");`  
 will result in the following console output:  
 `[ModIdentifier] test`  
