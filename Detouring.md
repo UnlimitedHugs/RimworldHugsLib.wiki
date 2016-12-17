@@ -6,7 +6,7 @@ Detouring is way to redirect all calls from one method or property to another. T
 
 ## <img align="left" src="http://i.imgur.com/6bfzmSv.png"/> Here be dragons
 Detouring is an advanced modding feature that is only to be used used as a last resort, when there is no other reasonable way to implement the functionality you are looking for. There may be better solutions- to name a few, a mod can add custom Comps to Things, use Reflection to access private members, and replace objects with versions that use inheritance to override original functionality. Modifying Defs at load time is also an option, which allows to alter ThinkTrees, among other things.
-There are two main issues with using detouring approach:
+There are two main issues with taking the detouring approach:
 * Each method may only be detoured once.  
 This means, that two mods that detour the same method will be incompatible with each other. The library will raise an error in the console when an attempt is made to detour an already detoured method. This may be easy to diagnose in Dev mode, but regular players would not even see the error.
 * Updating your mod will require additional effort.  
