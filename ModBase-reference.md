@@ -30,7 +30,7 @@ If the mods configuration changes, or Defs are reloaded, this method is **not** 
 
 ### DefsLoaded
 Called after all Defs are loaded.  
-This happens when the game is started, as well as when Defs are reloaded and the mod configuration changes. This is a good time to inject any procedural defs. Make sure you call `HugsLib.Utils.AddSHortHashToInjectedDef` on any defs you manually instantiate to avoid def collisions (it's a vanilla thing).  
+This happens when the game is started, as well as when Defs are reloaded and the mod configuration changes. This is a good time to inject any procedural defs. Make sure you call `HugsLib.InjectedDefHasher.GiveShortHasToDef` on any defs you manually instantiate to avoid def collisions (it's a vanilla thing).  
 DefsLoaded is also the recommended place to get your settings handles. The reason being, that when the player changes the game language, DefsLoaded will be called, and the settings handles will be updated with strings in the proper language.  
 Keep in mind, that DefsLoaded will be called even after your mod is disabled in the Mods dialog. Use the ModIsActive property if you need to account for that.
 
