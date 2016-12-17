@@ -1,6 +1,6 @@
 ## Detouring for fun and profit
 Detouring is way to redirect all calls from one method or property to another. This allows mods to modify functionality in the base game that would otherwise not be modable.  
-**Detouring destroys the original method**, so the destination method will have to reproduce its original functionality, in addition to whatever else you want it to do.
+**Detouring destroys the original method**, so the destination method will have to reproduce its original functionality, in addition to whatever else it intends to do.
 
 ---
 
