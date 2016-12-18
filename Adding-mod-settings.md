@@ -8,6 +8,7 @@ The settings XML file is stored in the user profile folder. The default location
 
 ## Basic usage
 Retrieving and creating a setting value is done using the same method. In doing so a title and optional description must be provided for the Mod Settings dialog. This is best done during the `ModBase.DefsLoaded` callback, because this will give the setting handle the properly translated title and description after the player changes the game language.  
+Each setting only needs to be requested once, because the `SettingHandle` returned will be automatically updated with new values as the setting changes.  
 This example creates a boolean toggle setting:
 
 ```cs
@@ -56,6 +57,10 @@ This creates a setting that requires the following strings to be provided in the
 
 Note that the fifth parameter (`null` in the example) is the optional validator method that is not required for `Enum` handles.
 
+## The `SettingsChanged` event
+When the player closes the Mod Settings dialog after changing any setting, the `ModBase.SettingsChanged` method is called for all mods.  
+Depending on what your settings do, it may not even be necessary to override it, however. Requesting the handles and reading their `Value` property wherever it is needed may be enough, since the handle values are automatically updated.
+
 ## SettingsHandle reference
 These are additional properties in `SettingHandle` that allow for specific configuration after the handle has been created.
 
@@ -63,8 +68,8 @@ These are additional properties in `SettingHandle` that allow for specific confi
 This is the unique Id of the setting specified as the first argument to `ModSettingsPack.GetHandle`. The name must only be unique to the mod that created the setting, and multiple mods can have settings with matching identifiers.
 
 ### Validator
-The validator method can be passed to `ModSettingsPack.GetHandle` as the fifth parameter when creating a handle, and is used to ensure that values assigned to the setting by the player and loaded from the XML file are valid. The method receives a `string` argument and must return a `bool` to indicate if the provided value is valid.  
-Note, that invalid values will be discarded and the default value will be assigned to the handle.  
+The validator method can be passed to `ModSettingsPack.GetHandle` as the fifth parameter when creating a handle. It is used to ensure that values assigned to the setting by the player and those loaded from the XML file are valid. The method receives a `string` argument and must return a `bool` to indicate that the provided value is valid.  
+The first validation happens when the handle is requested. Retuning `false` in the validator during that phase will discard the loaded value and the default value will be assigned to the handle. The validator is also called when the player changes settings in the menu- rejecting the passed value will simply prevent it from being assigned to the handle.  
 The library provides some convenience validators for commons setting types. This example creates and `int` type handle that will only accept values from 0 to 30 (inclusive):
 
 ```cs
@@ -75,7 +80,7 @@ Settings.GetHandle("intSpinner", "title", "desc", 0, Validators.IntRangeValidato
 An optional method that should return `true` when the setting should be displayed in the menu. Useful for settings that should appear only in Dev mode or settings dependent on the values of other settings.
 
 ### CustomDrawer
-This is a great one. A method that allows the mod to draw its own settings control to be displayed in the mod settings menu. It receives a `Rect` parameter- the screen area to do the drawing in, and must return a `bool` to indicate if the setting has changed.  
+This is a great one. A method that allows the mod to draw its own settings control to be displayed in the Mod Settings menu. It receives a `Rect` parameter- the screen area to do the drawing in, and must return a `bool` to indicate if the setting has changed.  
 This is useful for creating settings for custom data types or just making buttons to execute a certain action.  
 Make sure to assign `SettingHandle.Value` when the setting changes so that it may be properly saved.
 
@@ -109,6 +114,8 @@ private class CustomHandleType : SettingHandleConvertible {
 	}
 }
 ```
+
+If an exception is raised in either method, an error is displayed in the console and the handle value is reset to its default.
 
 For the custom data type to be useful, the handle should use `CustomDrawer` to draw a special control.  
 Alternatively, `NeverVisible` could be used to create a hidden setting to store some kind of user data. For this purpose a special call can be made- `HugsLibController.SettingsManager.SaveChanges();`  
