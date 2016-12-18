@@ -1,6 +1,7 @@
 ## The ModBase class
 The easiest way to access the facilities and events HugsLib provides is to create a class that extends `HugsLib.ModBase`.  
-To access the type in Visual Studio the HugsLib dll must be added as a reference to your project.  
+To access the type in Visual Studio the HugsLib dll must be added as a reference to your project. It's also recommended to add add the [checker assembly](https://github.com/UnlimitedHugs/RimworldHugsLibChecker) to your mod to make sure the library is installed when the mod is loaded.
+  
 When a type extends ModBase, it will be automatically instantiated by HugsLib on game start. Make sure that your class has a parameterless constructor, which can be private if you prefer.
 
 ## Properties
