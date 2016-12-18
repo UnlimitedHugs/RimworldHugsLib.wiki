@@ -1,4 +1,3 @@
-## Mod settings
 One of the main features of HugsLib is the ability for mods to add persistent settings that can be changed by the player. The settings dialog is found in Options > Mod Settings.
 
 Settings can come in a variety of types- the library has built-in controls for `bool`, `int`, `string` and `Enum`. Every other type will be treated as `string`, unless `CustomDrawer` is used (see below);  
