@@ -126,4 +126,4 @@ Mods that don't create a class extending `ModBase` can still make use of custom 
 HugsLibController.SettingsManager.GetModSettings("modIdentifier");
 ```
 
-"modIdentifier" being a unique identifier for the mod. The identifier will be used in the XML file, so avoid spaces and special characters. The type returned by the manager is the same one as a `ModBase` extending class would have access to through the `Settings` property.
+`modIdentifier` being a unique identifier for the mod. The identifier will be used in the XML file, so avoid spaces and special characters. The type returned by the manager is the same one as a `ModBase` extending class would have access to through the `Settings` property.
