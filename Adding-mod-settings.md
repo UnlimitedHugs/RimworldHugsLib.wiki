@@ -78,7 +78,7 @@ Settings.GetHandle("intSpinner", "title", "desc", 0, Validators.IntRangeValidato
 An optional method that should return `true` when the setting should be displayed in the menu. Useful for settings that should appear only in Dev mode or settings dependent on the values of other settings.
 
 ### CustomDrawer
-This is a great one. A method that allows the mod to draw its own settings control to be displayed in the Mod Settings menu. It receives a `Rect` parameter- the screen area to do the drawing in, and must return a `bool` to indicate if the setting has changed.  
+This is a great one. A method that allows the mod to draw its own settings control to be displayed in the Mod Settings menu. It receives a `Rect` argument- the screen area to do the drawing in, and must return a `bool` to indicate if the setting has changed.  
 This is useful for creating settings for custom data types or just making buttons to execute a certain action.  
 Make sure to assign `SettingHandle.Value` when the setting changes so that it may be properly saved.
 
