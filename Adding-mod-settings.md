@@ -30,7 +30,6 @@ public class SettingTest : ModBase {
 Using `string.Translate` to populate the title and description is optional, but a good practice.
 
 The `GetHandle` method returns a `SettingHandle` object that can be used to access the value of the setting and apply additional modifiers to it.  
-It is a good idea to store the handle once you retrieve it, so that the value of the setting can be quickly accessed when needed.  
 Note, that `SettingHandle`s can be implicitly converted to the type of value they store, so the following ways of reading a setting value are equivalent:
 
 ```cs
