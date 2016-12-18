@@ -1,13 +1,13 @@
 ## Mod settings
 One of the main features of HugsLib is the ability for mods to add persistent settings that can be changed by the player. The settings dialog is found in Options > Mod Settings.
 
-Settings can come in a variety of types- the library has built-in controls for `bool`, `int`, `string` and `Enum`. Every other type will be treated as `string`, unless `CustomDrawer` is used (see below);
-The easiest approach to adding settings is defining a class that extends `HugsLib.ModBase`. All extending classes have the property `Settings` that contains the `SettingsHandle`s for that mod.
-Note, that setting values are stored as strings by their `Name` identifier, and have no known type until they are claimed by the mod that defined them.
+Settings can come in a variety of types- the library has built-in controls for `bool`, `int`, `string` and `Enum`. Every other type will be treated as `string`, unless `CustomDrawer` is used (see below);  
+The easiest approach to adding settings is defining a class that extends `HugsLib.ModBase`. All extending classes have the property `Settings` that contains the `SettingsHandle`s for that mod.  
+Note, that setting values are stored as strings by their `Name` identifier, and have no known type until they are claimed by the mod that defined them.  
 The settings XML file is stored in the user profile folder. The default location on a Windows system on A16 is `%USERPROFILE%/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/HugsLib/ModSettings.xml`. Note, that settings matching their default value are not saved to the file.
 
 ## Basic usage
-Retrieving and creating a setting value is done using the same method. In doing so a title and optional description must be provided for the Mod Settings dialog. This is best done during the `ModBase.DefsLoaded` callback, because this will give the setting handle the properly translated title and description after the player changes the game language.
+Retrieving and creating a setting value is done using the same method. In doing so a title and optional description must be provided for the Mod Settings dialog. This is best done during the `ModBase.DefsLoaded` callback, because this will give the setting handle the properly translated title and description after the player changes the game language.  
 This example creates a boolean toggle setting:
 
 ```cs
@@ -28,8 +28,8 @@ public class SettingTest : ModBase {
 4. The fourth parameter is the default value, which is the starting value of the setting, the value the setting will be reset to, and the fallback value if the setting fails to load for any reason.  
 Note, that using `string.Translate` to populate the title and description is optional, but a good practice.
 
-The `GetHandle` method returns a `HugsLib.Settings.SettingHandle` that can be used to access the value of the setting and apply additional modifiers to it.
-It is a good idea to store the handle once you retrieve it, so that the value of the setting can be quickly accessed when needed.
+The `GetHandle` method returns a `HugsLib.Settings.SettingHandle` that can be used to access the value of the setting and apply additional modifiers to it.  
+It is a good idea to store the handle once you retrieve it, so that the value of the setting can be quickly accessed when needed.  
 Note, that `SettingHandle`s can be implicitly converted to the type of value they store, so the following ways of reading a setting value are equivalent:
 
 ```cs
@@ -38,7 +38,7 @@ if(toggle.Value) // do stuff
 if(toggle) // do stuff
 ```
 
-Settings of type `int` and `string` are created and accessed in the same manner, and have their own input controls. `float` settings will use the default text field control.
+Settings of type `int` and `string` are created and accessed in the same manner, and have their own input controls.  `float` settings will use the default text field control.
 
 ## Enum settings
 `Enum` settings can be quite useful to create settings that can be switched between multiple states. These settings require a string identifier prefix that will be used to display the setting options in a readable format.  
@@ -57,7 +57,7 @@ This creates a setting that requires the following strings to be provided in the
 Note that the fifth parameter (`null` in the example) is the optional validator method that is not required for `Enum` handles.
 
 ## SettingsHandle reference
-These are additional properties if the `SettingHandle` that allow for specific configuration after the handle has been created.
+These are additional properties in `SettingHandle` that allow for specific configuration after the handle has been created.
 
 ### Name
 This is the unique Id of the setting specified as the first argument to `ModSettingsPack.GetHandle`. The name must only be unique to the mod that created the setting, and multiple mods can have settings with matching identifiers.
@@ -89,6 +89,36 @@ When `true`, this handle will not be saved to the XML. Useful in conjunction wit
 Useful for `int` handles. Specifies by how much the + and - buttons should change the setting value.
 
 ## Custom setting types
-It is possible to create settings of complex types like lists and other data structures. The key is providing methods that will convert the data structure from and to its string representation. This is done by extending the `HugsLib.Settings.SettingHandleConvertible`
+It is possible to create settings of complex types like lists and other data structures. The key is providing methods that will convert the data structure from and to its string representation. This is done by extending the `HugsLib.Settings.SettingHandleConvertible` and using the new type as the type of a settings handle.  
+This example stores a serialized `List<int>` in a setting:
+
+```cs
+public override void DefsLoaded() {
+	var custom = Settings.GetHandle<CustomHandleType>("customType", "Label", null);
+}
+private class CustomHandleType : SettingHandleConvertible {
+	public List<int> nums = new List<int>();
+
+	public override void FromString(string settingValue) {
+		nums = settingValue.Split('|').Select(int.Parse).ToList();
+		Log.Message(nums.Join(","));
+	}
+
+	public override string ToString() {
+		return nums != null ? nums.Join("|") : "";
+	}
+}
+```
+
+For the custom data type to be useful, the handle should use `CustomDrawer` to draw a special control.  
+Alternatively, `NeverVisible` could be used to create a hidden setting to store some kind of user data. For this purpose a special call can be made- `HugsLibController.SettingsManager.SaveChanges();`  
+It's a good idea to use it sparingly, because disk activity is involved and all other mods are notified via the `ModBase.SettingsChanged` event.
 
 ## Settings for non-library mods
+Mods that don't create a class extending `ModBase` can still make use of custom settings. This is done by requesting a `ModSettingsPack` from the settings manager:
+
+```cs
+HugsLibController.SettingsManager.GetModSettings("modIdentifier");
+```
+
+"modIdentifier" being a unique identifier for the mod. The identifier will be used in the XML file, so avoid spaces and special characters. The type returned by the manager is the same one as a `ModBase` extending class would have access to through the `Settings` property.
