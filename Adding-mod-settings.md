@@ -86,7 +86,7 @@ Make sure to assign `SettingHandle.Value` when the setting changes so that it ma
 When set to `true`, this handle will never appear in the settings menu and cannot be reset using the "Reset all" button. This is useful for storing custom serialized data structures that should be independent of save files.
 
 ### Unsaved
-When `true`, this handle will not be saved to the XML. Useful in conjunction with `CustomDrawer` for placing buttons in the settings menu.
+When `true`, this handle will not be saved to the XML file. Useful in conjunction with `CustomDrawer` for placing buttons in the settings menu.
 
 ### SpinnerIncrement
 Useful for `int` handles. Specifies by how much the + and - buttons should change the setting value.
