@@ -53,8 +53,7 @@ public override void DefsLoaded() {
 
 This creates a setting that requires the following strings to be provided in the language XML file:  
 `enumSetting_title`, `enumSetting_desc`, `enumSetting_DefaultValue`, `enumSetting_ValueOne` and `enumSetting_ValueTwo`.
-
-Note that the fifth parameter (`null` in the example) is the optional validator method that is not required for `Enum` handles.
+The fifth parameter (`null` in the example) is the optional validator method that is not required for `Enum` handles.
 
 ## The `SettingsChanged` event
 When the player closes the Mod Settings dialog after changing any setting, the `ModBase.SettingsChanged` method is called for all mods.  
