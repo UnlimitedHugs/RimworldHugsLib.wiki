@@ -94,7 +94,7 @@ When `true`, this handle will not be saved to the XML. Useful in conjunction wit
 Useful for `int` handles. Specifies by how much the + and - buttons should change the setting value.
 
 ## Custom setting types
-It is possible to create settings of complex types like lists and other data structures. The key is providing methods that will convert the data structure from and to its string representation. This is done by extending the `HugsLib.Settings.SettingHandleConvertible` and using the new type as the type of a settings handle.  
+It is possible to create settings of complex types like lists and other data structures. The key is providing methods that will convert the data structure from and to its string representation. This is done by extending `HugsLib.Settings.SettingHandleConvertible` and using the new type as the type of a settings handle.  
 This example stores a serialized `List<int>` in a setting:
 
 ```cs
