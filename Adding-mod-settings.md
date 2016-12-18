@@ -26,7 +26,8 @@ public class SettingTest : ModBase {
 2. The second parameter is the title that will display next to the control in the settings dialog. It is best to keep the title short so that the player has an easier time skimming through the menu. What the setting does should be explained in the description.  
 3. The third parameter is the setting description, displayed as a tooltip when hovering over the setting title or control in the settings dialog. The description can be `null`, in which case the tooltip will not be displayed.  
 4. The fourth parameter is the default value, which is the starting value of the setting, the value the setting will be reset to, and the fallback value if the setting fails to load for any reason.  
-Note, that using `string.Translate` to populate the title and description is optional, but a good practice.
+
+Using `string.Translate` to populate the title and description is optional, but a good practice.
 
 The `GetHandle` method returns a `HugsLib.Settings.SettingHandle` that can be used to access the value of the setting and apply additional modifiers to it.  
 It is a good idea to store the handle once you retrieve it, so that the value of the setting can be quickly accessed when needed.  
