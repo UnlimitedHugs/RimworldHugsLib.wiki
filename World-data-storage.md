@@ -44,7 +44,8 @@ public class StorageTest : ModBase {
 WorldObjects, however, are not necessarily the ultimate storage solution- `MapComponent`-s are still useful for storing data that should live and die with a `Map`. The library adds some extension methods to make working with them easier:
 
 ### `MapComponentUtility.EnsureIsActive`
-A extension method for `MapComponent`, designed to be called in its constructor. It injects the map component into the map if it is not already present. This is useful for allowing a mod to work on saved games where it was not active at the moment of map creation. At the moment, Rimworld will instantiate a `MapComponent`, but it will not be added to the map if the map is being loaded from a save. Calling this method ensures that the `MapComponent` will receive calls and is saved with the map.
+A extension method for `MapComponent`, designed to be called in its constructor. It injects the map component into the map if it is not already present. This is useful for allowing a mod to work on saved games where it was not active at the moment of map creation. At the moment, Rimworld will instantiate a `MapComponent`, but it will not be added to the map if the map is being loaded from a save. 
+Calling this method ensures that the `MapComponent` will receive calls and is saved with the map.
 
 ```cs
 public class InjectedMapComponent : MapComponent {
