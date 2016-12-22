@@ -46,5 +46,13 @@ WorldObjects, however, are not necessarily the ultimate storage solution- `MapCo
 ### `MapComponentUtility.EnsureIsActive`
 A extension method for `MapComponent`, designed to be called in its constructor. It injects the map component into the map if it is not already present. This is useful for allowing a mod to work on saved games where it was not active at the moment of map creation. At the moment, Rimworld will instantiate a `MapComponent`, but it will not be added to the map if the map is being loaded from a save. Calling this method ensures that the `MapComponent` will receive calls and is saved with the map.
 
+```cs
+public class InjectedMapComponent : MapComponent {
+	public InjectedMapComponent(Map map) : base(map) {
+		this.EnsureIsActive();
+	}
+}
+```
+
 ### `MapComponentUtility.GetMapComponent`
 An extension method for `Map` that is useful during the `ModBase.MapLoaded` event. It retrieves the first `MapComponent` of the provided type from the map.
