@@ -68,7 +68,7 @@ This is the unique Id of the setting specified as the first argument to `ModSett
 ### Validator
 The validator method can be passed to `ModSettingsPack.GetHandle` as the fifth parameter when creating a handle. It is used to ensure that values assigned to the setting by the player and those loaded from the XML file are valid. The method receives a `string` argument and must return a `bool` to indicate that the provided value is valid.  
 The first validation happens when the handle is requested. Retuning `false` in the validator during that phase will discard the loaded value and the default value will be assigned to the handle. The validator is also called when the player changes settings in the menu- rejecting the passed value will simply prevent it from being assigned to the handle.  
-The library provides some convenience validators for commons setting types. This example creates and `int` type handle that will only accept values from 0 to 30 (inclusive):
+The library provides some convenience validators for commons setting types. This example creates an `int` type handle that will only accept values from 0 to 30 (inclusive):
 
 ```cs
 Settings.GetHandle("intSpinner", "title", "desc", 0, Validators.IntRangeValidator(0, 30));
