@@ -60,6 +60,38 @@ public class Indestructible : Thing {
 }
 ```
 
+### Handling detour failures
+When two mods detour the same method or property, the detour will only be applied for the one loaded first. The detour in the second mod will generate an error. This can be difficult to debug, since errors are silently written to the log when the game is not in Dev mode.  
+It's a good idea to account for the possibility that your detour may not go through, and display an error dialog to the player or disable some part of your mod. Since version 2.2.0 there is a way to do that by using the `DetourFallback` attribute.  
+The attribute must be applied to a static method with a specific signature, that exists within the same class as your destination method or property.  
+Note, that detours are applied and fallback handlers are invoked before any `ModBase` descendants are instantiated or initialized.  
+This example displays an error dialog box to the player when the detour fails due to being already taken:
+
+```cs
+public static class DetourFallbackTest {
+	[DetourMethod(typeof(Pawn_RelationsTracker), "Notify_RescuedBy")]
+	internal static void _Notify_RescuedBy(this Pawn_RelationsTracker t, Pawn rescuer) {
+		// do usual detour stuff
+	}
+
+	[DetourFallback("_Notify_RescuedBy")]
+	public static void DetourFallbackHandler(MemberInfo attemptedDestination, MethodInfo existingDestination, Exception detourException) {
+		if (existingDestination != null) {
+			LongEventHandler.QueueLongEvent(() => {
+				Find.WindowStack.Add(new Dialog_MessageBox(string.Format("ModName: a required method was already detoured to {0}", existingDestination.FullName())));
+			}, null, false, null);
+		}
+	}
+}
+```
+The `attemptedDestination` is the destination method or property of the attempted detour. This can be a `MethodInfo` or a `PropertyInfo`.  
+The `existingDestination` parameter is a reference to the method your source method was already detoured to. Will be null if the failure is not due to the detour already being taken.  
+The `detourException` parameter contains the exception that was generated during the detour attempt. You can use `detourException.InnerException.Message` to read the details.
+
+The attribute can be provided with multiple method names it should accept failures from, or none at all- in which case is becomes the fallback for all detours in that class.  
+Fallbacks will also handle other detouring failures- most notably a missing source method. This can be useful when detouring methods in other mods.  
+If you are applying your detours manually, you can call `DetourProvider.TryGetExistingDetourDestination` to know if your source method has already been detoured.
+
 ### Classic detouring
 A detour can also be requested directly, by providing the source and destination `MethodInfo`.
 `DetourProvider.CompatibleDetour` will throw an exception if the detour fails, while `DetourProvider.TryCompatibleDetour` returns a `bool` to indicate the success of failure of the operation.
