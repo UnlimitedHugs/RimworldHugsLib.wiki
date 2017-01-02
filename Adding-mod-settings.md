@@ -91,6 +91,12 @@ When `true`, this handle will not be saved to the XML file. Useful in conjunctio
 ### SpinnerIncrement
 Useful for `int` handles. Specifies by how much the + and - buttons should change the setting value.
 
+### CustomDrawerHeight
+When using CustomDrawer this is useful to expand the height of the setting entry in the Menu. The default height is 32px.
+
+### OnValueChanged
+A delegate that gets called each time the value of the setting changes. This is an alternative to overriding the `SettingsChanged` method. Receives the new value of the handle as its only parameter.
+
 ## Custom setting types
 It is possible to create settings of complex types like lists and other data structures. The key is providing methods that will convert the data structure from and to its string representation. This is done by extending `HugsLib.Settings.SettingHandleConvertible` and using the new type as the type of a settings handle.  
 This example stores a serialized `List<int>` in a setting:
@@ -118,6 +124,8 @@ If an exception is raised in either method, an error is displayed in the console
 For the custom data type to be useful, the handle should use `CustomDrawer` to draw a special control.  
 Alternatively, `NeverVisible` could be used to create a hidden setting to store some kind of user data. For this purpose a special call can be made- `HugsLibController.SettingsManager.SaveChanges();`  
 It's a good idea to use it sparingly, because disk activity is involved and all other mods are notified via the `ModBase.SettingsChanged` event.
+
+It's recommended to use `null` as the default value for handles with custom data types to prevent both `Value` and `DefaultValue` from referencing the same object.
 
 ## Settings for non-library mods
 Mods that don't create a class extending `ModBase` can still make use of custom settings. This is done by requesting a `ModSettingsPack` from the settings manager:
