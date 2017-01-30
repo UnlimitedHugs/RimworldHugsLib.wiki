@@ -125,7 +125,7 @@ For the custom data type to be useful, the handle should use `CustomDrawer` to d
 Alternatively, `NeverVisible` could be used to create a hidden setting to store some kind of user data. For this purpose a special call can be made- `HugsLibController.SettingsManager.SaveChanges();`  
 It's a good idea to use it sparingly, because disk activity is involved and all other mods are notified via the `ModBase.SettingsChanged` event.
 
-It's recommended to use `null` as the default value for handles with custom data types to prevent both `Value` and `DefaultValue` from referencing the same object.
+It is recommended to use `null` as the default value for handles with custom data types to prevent both `Value` and `DefaultValue` from referencing the same object.
 
 ## Settings for non-library mods
 Mods that don't create a class extending `ModBase` can still make use of custom settings. This is done by requesting a `ModSettingsPack` from the settings manager:
@@ -135,3 +135,43 @@ HugsLibController.SettingsManager.GetModSettings("modIdentifier");
 ```
 
 `modIdentifier` being a unique identifier for the mod. The identifier will be used in the XML file, so avoid spaces and special characters. The type returned by the manager is the same one as a `ModBase` extending class would have access to through the `Settings` property.
+
+## Optional settings (advanced)
+Sometimes it is preferable to avoid adding HugsLib as a dependency, but it would still he useful to have configurable settings when the library is loaded. There is a sneaky way to accomplish that: referencing the library at compile time, but catching the `TypeLoadException` that gets thrown at runtime if the library is absent.
+
+Keep in mind, that all references to HugsLib types must be made inside a delegate wrapped in a `try` block with a `TypeLoadException` handler for this to work.
+
+This example creates a toggle setting with a default value of `true`.  
+Code and idea contributed by Zenthar.
+```cs
+[StaticConstructorOnStartup]
+public class TestMod {
+	private static Func<bool> getSettingValue;
+
+	static TestMod() {
+		// execute once HugsLib is initialized
+		LongEventHandler.QueueLongEvent(() => {
+			InitializeSetting();
+			Log.Message("Setting value: " + getSettingValue());
+		}, null, true, null);
+	}
+
+	private static void InitializeSetting() {
+		const bool defaultValue = true;
+		// Need a wrapper method/lambda to be able to catch the TypeLoadException when HugsLib isn't present
+		try {
+			((Action) (() => {
+				var settings = HugsLibController.Instance.Settings.GetModSettings("TestModIdentifier");
+				// add a mod name to display in the Mods Settings menu
+				settings.EntryName = "Test Mod";
+				// handle can't be saved as a SettingHandle<> type; otherwise the compiler generated closure class will throw a typeloadexception
+				object handle = settings.GetHandle("testSetting", "Setting label", "Setting description", defaultValue);
+				getSettingValue = () => (SettingHandle<bool>) handle;
+			}))();
+			return;
+		} catch (TypeLoadException) {
+		}
+		getSettingValue = () => defaultValue;
+	}
+}
+```
