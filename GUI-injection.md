@@ -29,6 +29,20 @@ The `WindowInjection` attribute has an optional `Mode` parameter that allows to 
 
 `ReplaceContents` can be used to prevent the usual window contents from being drawn, and can be useful if the intention is to completely rework the functionality of a window. This is generally not recommended, since it's easy to break existing functionality and alter a window that other injections rely on. `ReplaceContents` will not prevent other injections on the same window from being called.
 
+## Replacing GUI elements
+Sometimes it is necessary to change what an existing button does. While it is possible to use `ReplaceContents` and take over the drawing of all the contents of that window, that is usually overkill. 
+
+There is an easier approach- just drawing the new element over the existing element. If the size and position of the elements match, only the element drawn last will be interactable.
+
+Labels can be replaced in the same way- a background-colored texture can be drawn on top of the existing label, and the new label can be drawn after that. 
+
+```cs
+var prevGuiColor = GUI.color;
+GUI.color = new ColorInt(21, 25, 29).ToColor; // window background color
+GUI.DrawTexture(targetRect, BaseContent.WhiteTex);
+GUI.color = prevGuiColor;
+```
+
 ## `ImmediateWindow`
 `ImmediateWindow` is a special case of window, but since it extends the `Window` class, it can have injections applied to it just as easily.  
 The caveat is that all immediate windows have the same type, so it's necessary to check its ID field in your method to make sure you are drawing into the correct window. Without the check the injection would draw into all immediate windows in the game.  
