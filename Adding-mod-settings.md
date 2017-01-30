@@ -137,7 +137,7 @@ HugsLibController.SettingsManager.GetModSettings("modIdentifier");
 `modIdentifier` being a unique identifier for the mod. The identifier will be used in the XML file, so avoid spaces and special characters. The type returned by the manager is the same one as a `ModBase` extending class would have access to through the `Settings` property.
 
 ## Optional settings (advanced)
-Sometimes it is preferable to avoid adding HugsLib as a dependency, but it would still he useful to have configurable settings when the library is loaded. There is a sneaky way to accomplish that: referencing the library at compile time, but catching the `TypeLoadException` that gets thrown at runtime if the library is absent.
+Sometimes it is preferable to avoid adding HugsLib as a dependency, but it would still he useful to have configurable settings when the library is loaded. There is a sneaky way to accomplish that: referencing the library at compile time, but catching the `TypeLoadException` that gets thrown at runtime if the library is not loaded.
 
 Keep in mind, that all references to HugsLib types must be made inside a delegate wrapped in a `try` block with a `TypeLoadException` handler for this to work.
 
