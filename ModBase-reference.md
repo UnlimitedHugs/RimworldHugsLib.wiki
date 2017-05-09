@@ -17,10 +17,17 @@ will result in the following console output:
 Additionally, the Trace method of the logger will write a console message only if Rimworld is in Dev mode.
 
 ### ModIsActive
-Returns true if the mod is enabled in the Mods dialog. Disabled mods would not be loaded or instantiated, but if a mod was enabled, and then disabled in the Mods dialog this property will return false.
+Returns true if the mod is enabled in the Mods dialog. Disabled mods would not be loaded or instantiated, but if a mod was enabled, and then disabled in the Mods dialog this property will return false.  
+This property is no longer useful as of A17, since the game restarts when the mod configuration changes.
 
 ### Settings
 Returns the `ModSettingsPack` for your mod, from where you can get your `SettingsHandle`s. See the wiki page of creating configurable settings for more information.
+
+### HarmonyInstance
+All assemblies that declare a class that extends ModBase are automatically assigned a `HarmonyInstance` and their Harmony patches are applied. This is where the Harmony instance for each ModBase instance is stored.
+
+### HarmonyAutoPatch
+Override this and return `false` if you don't want a `HarmonyInstance` to be automatically created and the patches in your assembly applied. Having multiple ModBase classes in your assembly will produce warnings if their `HarmonyAutoPatch` is not disabled, but your assembly will only be patched once.
 
 ## Events
 To receive events from the HugsLib controller the extending class must override the methods provided by `ModBase`. The following are the events that can be received:
@@ -31,9 +38,8 @@ If the mods configuration changes, or Defs are reloaded, this method is **not** 
 
 ### DefsLoaded
 Called after all Defs are loaded.  
-This happens when the game is started, as well as when Defs are reloaded and the mod configuration changes. This is a good time to inject any procedural defs. Make sure you call `HugsLib.InjectedDefHasher.GiveShortHasToDef` on any defs you manually instantiate to avoid def collisions (it's a vanilla thing).  
-DefsLoaded is also the recommended place to get your settings handles. The reason being, that when the player changes the game language, `DefsLoaded` will be called, and the settings handles will be updated with strings in the proper language.  
-Keep in mind, that `DefsLoaded` will be called even after your mod is disabled in the Mods dialog. Use the `ModIsActive` property if you need to account for that.
+This happens when game loading has completed, after `Initialize` is called. This is a good time to inject any procedural defs. Make sure you call `HugsLib.InjectedDefHasher.GiveShortHasToDef` on any defs you manually instantiate to avoid def collisions (it's a vanilla thing).  
+Since A17 it no longer matters where you initialize your settings handles, since the game automatically restarts both when the mod configuration or the language changes. This means that both `Initialize` and `DefsLoaded` are only ever called once per `ModBase` instance.
 
 ### Update
 Called on each frame.  
@@ -56,6 +62,8 @@ if (Event.current.type == EventType.KeyDown) {
 }
 ```
 
+Since A17 `OnGUI` will no longer be called during loading screens and will have UI scaling automatically applied.  
+
 ### SceneLoaded
 Called after a Unity scene change. Receives a `UnityEngine.SceneManagement.Scene` type argument.  
 There are two scenes in Rimworld- `Entry` and `Play`, which stand for the menu, and the game itself. Use `Verse.GenScene` to check which scene has been loaded.  
@@ -68,7 +76,7 @@ This is a good place to get your `UtilityWorldObject`s with the data you store i
 This is only called after the game has started, not on the "select landing spot" world map.
 
 ### MapComponentsInitializing
-Called during the initialization of a map, more exactly during `Verse.Map.ConstructComponents()`. Receives a `Verse.Map` type argument.  
+Called during the initialization of a map, more exactly right after `Verse.Map.ConstructComponents()`. Receives a `Verse.Map` type argument.  
 This is a good place for sneaky business and getting access to data that is unavailable after map loading has completed.  
 This is right before the map is populated with data from a save file. 
 
