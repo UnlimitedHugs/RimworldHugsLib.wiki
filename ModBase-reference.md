@@ -85,6 +85,9 @@ Called after map loading and generation is complete and after `Verse.MapDrawer.R
 This is a good place to run initialization code specific to a game map.  
 Note, that this method may be called zero or multiple times after loading a save, depending on how many maps the player has active at the moment.
 
+### MapDiscarded
+Called after a map has been abandoned or otherwise made inaccessible. Works on player bases, encounter maps, destroyed faction bases, etc. This is a good place to clean up any map-related data in your `World` and `UtilityWorldObject`s to avoid bloating the save file. 
+
 ### Tick
 Called during each tick, when a game is loaded. Receives an `int` argument, which is the number of the current tick.  
 Will be called even if the player is on the world map and no map is currently loaded.  
