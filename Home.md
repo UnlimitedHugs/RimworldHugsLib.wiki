@@ -15,4 +15,4 @@ This wiki should help you get started with the library and highlight some common
 ### Outdated material:
 [Detouring](https://github.com/UnlimitedHugs/RimworldHugsLib/wiki/Detouring) (A16): Replace methods in the base game with your own. This system has been replaced by the Harmony library- see "Introduction to Patching" above on how to migrate your detours.
 
-[GUI injection](https://github.com/UnlimitedHugs/RimworldHugsLib/wiki/GUI-injection) (A16): Add callbacks to the drawing method of any window in the game. This system has been replaced by patching- see the "Introduction to Patching" page above on how to convert existing injections to patches.  
+[GUI Injection](https://github.com/UnlimitedHugs/RimworldHugsLib/wiki/GUI-injection) (A16): Add callbacks to the drawing method of any window in the game. This system has been replaced by patching- see the "Introduction to Patching" page above on how to convert existing injections to patches.  
