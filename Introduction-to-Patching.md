@@ -33,7 +33,7 @@ Modifies the code of the patched method instruction by instruction. Neither affe
 This section will go through the example detours shown in the [Detouring](https://github.com/UnlimitedHugs/RimworldHugsLib/wiki/Detouring) wiki page, and shows how to correctly write a patch that will achieve the same result.
 
 ## Basic patching
-```
+```cs
 // original method: public override void PreOpen()
 [HarmonyPatch(typeof(Page_ModsConfig), "PreOpen")]
 public static class ModsConfig_PreOpen_Patch {
@@ -58,7 +58,7 @@ Notable points:
 
 ## Modifying method arguments
 ### Before:
-```
+```cs
 [DetourMethod(typeof(Widgets), "ButtonText")]
 public static bool ButtonText(Rect rect, string label, bool drawBackground, bool doMouseoverSound, bool active) {
 	const string newLabel = "Test";
@@ -66,7 +66,7 @@ public static bool ButtonText(Rect rect, string label, bool drawBackground, bool
 }
 ```
 ### After:
-```
+```cs
 // original method: public static bool ButtonText(Rect rect, string label, bool drawBackground = true, bool doMouseoverSound = false, bool active = true)
 [HarmonyPatch(typeof(Widgets), "ButtonText", new []{typeof(Rect), typeof(string), typeof(bool), typeof(bool), typeof(bool)})]
 public static class Widgets_ButtonText_Patch {
@@ -87,7 +87,7 @@ Notable points:
 - We return `true` to allow the original method to execute. Returning `false` would make this a canceling prefix.
 
 ## Detouring properties and modifying return values
-```
+```cs
 // original property: public bool CanLayNow
 [HarmonyPatch(typeof(CompEggLayer))]
 [HarmonyPatch("CanLayNow", PropertyMethod.Getter)]
@@ -111,7 +111,7 @@ Notable points:
 
 ## GUI injection
 ### Before:
-```
+```cs
 [WindowInjection(typeof(Dialog_SaveFileList_Load))]
 private static void DrawSaveDialogButton(Window window, Rect inRect) {
 	var buttonSize = new Vector2(120f, 40f);
@@ -121,7 +121,7 @@ private static void DrawSaveDialogButton(Window window, Rect inRect) {
 }
 ```
 ### After:
-```
+```cs
 // orginal method: public override void DoWindowContents(Rect inRect)
 [HarmonyPatch(typeof (Dialog_FileList), "DoWindowContents")]
 public static class FileList_DoWindowContents_Patch {
