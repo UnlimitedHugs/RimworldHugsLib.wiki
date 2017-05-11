@@ -1,3 +1,7 @@
+***
+**NOTICE: Since the 3.0.0 version of HugsLib (A17) all detouring functionality has been replaced by patching. See [Introduction to Patching](https://github.com/UnlimitedHugs/RimworldHugsLib/wiki/Introduction-to-Patching) for information on how to migrate your existing detours to the new system.**
+***
+
 ## Detouring for fun and profit
 Detouring is way to redirect all calls from one method or property to another. This allows mods to modify functionality in the base game that would otherwise not be modable.  
 **Detouring destroys the original method**, so the destination method will have to reproduce its original functionality, in addition to whatever else it intends to do.
@@ -104,3 +108,5 @@ DetourProvider.CompatibleDetour(source, destination);
 
 
 
+
+***
