@@ -141,6 +141,11 @@ Patching is a drop-in replacement for GUI injection. Fortunately it's quite easy
 Notable points:  
 - We had to patch `Dialog_FileList` instead of `Dialog_SaveFileList_Load`, and then check if we are drawing inside the right window. This is because `Dialog_SaveFileList_Load` does not have it's own `DoWindowContents` method that we can patch, so we patch its parent type.
 
+## Fallback handlers
+Due to the dynamic nature of canceling prefixes, currently there is no simple way to detect if another prefix has canceled the execution of your own prefix. This can be mitigated by using the `HarmonyBefore` and `HarmonyPriority` annotations, but mostly just by careful planning.  
+Designing prefixes in a way that makes their execution optional can entirely avoid the problem. Any non-optional code can always be executed in a postfix on the same method, as they are not affected by canceling prefixes.  
+To help track down conflicts, you can request a list of patches on a method from your `HarmonyInstance`. Also, the HugsLib log publisher always includes a complete list of active patches and their respective owners.
+
 # Other stuff
 ### Automatic patching by HugsLib
 Normally mods have to explicitly call Harmony to process their patches. HugsLib takes care of this step- all assemblies that have a class that extends `ModBase` have their patches automatically detected and applied. Patching happens immediately after your `ModBase` constructor has been called. See the [ModBase reference](https://github.com/UnlimitedHugs/RimworldHugsLib/wiki/ModBase-reference#harmonyinstance) if you want to disable auto-patching or access your Harmony instance.
