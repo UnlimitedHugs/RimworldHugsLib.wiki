@@ -1,3 +1,7 @@
+***
+**NOTICE: Since the 3.0.0 version of HugsLib (A17) the GUI injection system has been replaced by patching. See [Introduction to Patching](https://github.com/UnlimitedHugs/RimworldHugsLib/wiki/Introduction-to-Patching) for information on how to migrate your existing injections to the new system.**
+***
+
 When adding modded functionality to the game, it's often necessary to add a button or two to an existing window. Usually, this would require a detour of the window's drawing method, which comes with its own set of issues.
 
 The new GUI injection system does away with that and adds a clean way to inject code into *any* window in the game. In fact, multiple mods can add injections for the same window and even replace the window contents entirely.
