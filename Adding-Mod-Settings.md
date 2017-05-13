@@ -97,6 +97,10 @@ When using CustomDrawer this is useful to expand the height of the setting entry
 ### OnValueChanged
 A delegate that gets called each time the value of the setting changes. This is an alternative to overriding the `SettingsChanged` method. Receives the new value of the handle as its only parameter.
 
+### DisplayOrder
+This property allows handle display order to be different than their creation order. This is useful if part of your handles are created at a different time. Defaults to zero, and sorted in ascending order.
+It's still recommended to create all handles at game startup, so that they may be visible to the player if he opens the settings before loading a game.
+
 ## Custom setting types
 It is possible to create settings of complex types like lists and other data structures. The key is providing methods that will convert the data structure from and to its string representation. This is done by extending `HugsLib.Settings.SettingHandleConvertible` and using the new type as the type of a settings handle.  
 This example stores a serialized `List<int>` in a setting:
