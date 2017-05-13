@@ -30,7 +30,8 @@ Executes at the end of the of the patched method and can modify the return value
 Modifies the code of the patched method instruction by instruction. Neither affects nor is affected by prefixes and postfixes on the same method. This is an advanced topic and is not covered here.
 
 # Detour conversion
-This section will go through the example detours shown in the [Detouring](https://github.com/UnlimitedHugs/RimworldHugsLib/wiki/Detouring) wiki page, and shows how to correctly write a patch that will achieve the same result.
+This section will go through the example detours shown in the [Detouring](https://github.com/UnlimitedHugs/RimworldHugsLib/wiki/Detouring) wiki page, and shows how to correctly write a patch that will achieve the same result.  
+Note, that if don't have a class that extends `ModBase` in your assembly, you will have to call Harmony manually for your patches to be applied. Details found [here](https://github.com/pardeike/Harmony/wiki/Bootstrapping).
 
 ## Basic patching
 ```cs
