@@ -48,7 +48,7 @@ public static class ModsConfig_PreOpen_Patch {
 In this example we created a postfix to hook into the execution of the `Page_ModsConfig.PreOpen` method. Our patch will execute every time immediately after the Mods dialog opens.  
 
 Notable points:  
-- Patches for each method need to be placed is separate static classes.
+- Patches need to be placed is separate static classes, one for each method you're patching.
 - The `HarmonyPatch` annotation must be placed on the class, rather than on the method.
 - The patch method is annotated with `HarmonyPostfix` to indicate the type of patch we are applying.
 - All patch methods must be static.
