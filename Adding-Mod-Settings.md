@@ -101,6 +101,32 @@ A delegate that gets called each time the value of the setting changes. This is 
 This property allows handle display order to be different than their creation order. This is useful if part of your handles are created at a different time. Defaults to zero, and sorted in ascending order.
 It's still recommended to create all handles at game startup, so that they may be visible to the player if he opens the settings before loading a game.
 
+## Settings for non-library mods
+Mods that don't create a class extending `ModBase` can still make use of custom settings. This is done by requesting a `ModSettingsPack` from the settings manager:
+
+```cs
+HugsLibController.SettingsManager.GetModSettings("modIdentifier", modLabel);
+```
+
+`modIdentifier` being a unique identifier for the mod. The identifier will be used in the XML file, so avoid spaces and special characters. The type returned by the manager is the same one as a `ModBase` extending class would have access to through the `Settings` property.   
+`modLabel` (optional) will be used in the Mod Settings dialog when the `ModSettingsPack` is displayed. Not used when requesting an existing pack.
+
+`ModSettingsManager.HasSettingsForMod` can be used to check if a `ModSettingsPack` is already available.
+
+## ModSettingsPack methods
+These are specialized methods provided by `ModSettingsPack`- the object returned by `ModBase.Settings`
+
+### GetHandle
+`ModSettingsPack.GetHandle` can also be called with only the handle name- this will return an existing `SettingHandle` or `null`;
+
+### ValueExists
+Returns `true` if a setting value is available. This includes already created handles, and existing values that have been loaded, but have not been claimed by a `SettingHandle` yet.  
+Useful in conjunction with `PeekValue`. 
+
+### PeekValue
+Returns the string value of a setting. If the value has already been claimed by a handle, returns the value of the handle, otherwise returns the loaded value.  
+This is useful if you need to access the value of a setting before handles are created, or if you are looking for a setting created by another mod.
+
 ## Custom setting types
 It is possible to create settings of complex types like lists and other data structures. The key is providing methods that will convert the data structure from and to its string representation. This is done by extending `HugsLib.Settings.SettingHandleConvertible` and using the new type as the type of a settings handle.  
 This example stores a serialized `List<int>` in a setting:
@@ -129,16 +155,27 @@ For the custom data type to be useful, the handle should use `CustomDrawer` to d
 Alternatively, `NeverVisible` could be used to create a hidden setting to store some kind of user data. For this purpose a special call can be made- `HugsLibController.SettingsManager.SaveChanges();`  
 It's a good idea to use it sparingly, because disk activity is involved and all other mods are notified via the `ModBase.SettingsChanged` event.
 
-It is recommended to use `null` as the default value for handles with custom data types to prevent both `Value` and `DefaultValue` from referencing the same object.
+**Important:** It is recommended to use `null` as the default value for handles with custom data types to prevent both `Value` and `DefaultValue` from referencing the same object.
 
-## Settings for non-library mods
-Mods that don't create a class extending `ModBase` can still make use of custom settings. This is done by requesting a `ModSettingsPack` from the settings manager:
+### Serialization utilities
+While you can serialize your values manually, there are two utility methods that can be used to automatically serialize and de-serialize a custom setting value. These are especially useful if you are working with multiple fields of different types.  
+The only thing required are some additional annotations on your type and serialized fields:
 
 ```cs
-HugsLibController.SettingsManager.GetModSettings("modIdentifier");
-```
+[Serializable]
+public class CustomHandleType : SettingHandleConvertible {
+	[XmlElement] public List<int> nums = new List<int>();
 
-`modIdentifier` being a unique identifier for the mod. The identifier will be used in the XML file, so avoid spaces and special characters. The type returned by the manager is the same one as a `ModBase` extending class would have access to through the `Settings` property.
+	public override void FromString(string settingValue) {
+		SettingHandleConvertibleUtility.DeserializeValuesFromString(settingValue, this);
+		Log.Message(nums.Join(","));
+	}
+
+	public override string ToString() {
+		return SettingHandleConvertibleUtility.SerializeValuesToString(this);
+	}
+}
+```
 
 ## Optional settings (advanced)
 Sometimes it is preferable to avoid adding HugsLib as a dependency, but it would still he useful to have configurable settings when the library is loaded. There is a sneaky way to accomplish that: referencing the library at compile time, but catching the `TypeLoadException` that gets thrown at runtime if the library is not loaded.
@@ -153,11 +190,9 @@ public class TestMod {
 	private static Func<bool> getSettingValue;
 
 	static TestMod() {
-		// execute once HugsLib is initialized
-		LongEventHandler.QueueLongEvent(() => {
-			InitializeSetting();
-			Log.Message("Setting value: " + getSettingValue());
-		}, null, true, null);
+		// load order does not matter- HugsLib initializes before StaticConstructorOnStartup
+		InitializeSetting();
+		Log.Message("Setting value: " + getSettingValue());
 	}
 
 	private static void InitializeSetting() {
