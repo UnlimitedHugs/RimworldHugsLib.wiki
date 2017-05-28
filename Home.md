@@ -12,6 +12,8 @@ This wiki should help you get started with the library and highlight some common
 
 **[Introduction to Patching](https://github.com/UnlimitedHugs/RimworldHugsLib/wiki/Introduction-to-Patching)**: Hook into and modify and method in the game.
 
+**[Development Utilities](https://github.com/UnlimitedHugs/RimworldHugsLib/wiki/Development-Utilities)**: Tools to make mod development more enjoyable.
+
 ### Outdated material:
 [Detouring](https://github.com/UnlimitedHugs/RimworldHugsLib/wiki/Detouring) (A16): Replace methods in the base game with your own. This system has been replaced by the Harmony library- see "Introduction to Patching" above on how to migrate your detours.
 
