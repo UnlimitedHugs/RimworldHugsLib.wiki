@@ -80,6 +80,9 @@ Called during the initialization of a map, more exactly right after `Verse.Map.C
 This is a good place for sneaky business and getting access to data that is unavailable after map loading has completed.  
 This is right before the map is populated with data from a save file. 
 
+### MapGenerated
+Called right after a new map has finished generating. This is the equivalent of creating a `MapComponent` and overriding its `MapGenerated` method, but without the need to pollute save files with unnecessary map components.
+
 ### MapLoaded
 Called after map loading and generation is complete and after `Verse.MapDrawer.RegenerateEverythingNow` was executed. Receives a `Verse.Map` type argument.  
 This is a good place to run initialization code specific to a game map.  
