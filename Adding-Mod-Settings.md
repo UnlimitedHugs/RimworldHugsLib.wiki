@@ -95,7 +95,17 @@ Useful for `int` handles. Specifies by how much the + and - buttons should chang
 When using CustomDrawer this is useful to expand the height of the setting entry in the Menu. The default height is 32px.
 
 ### OnValueChanged
-A delegate that gets called each time the value of the setting changes. This is an alternative to overriding the `SettingsChanged` method. Receives the new value of the handle as its only parameter.
+A delegate that gets called each time the value of the setting it is assigned to changes. This goes for manual assignment, changing the setting in the Mod Settings dialog, or resetting it to default. The delegate is invoked immediately after the value change, and does not wait for the settings dialog to be closed.  
+`OnValueChanged` can be used in addition to overriding the `SettingsChanged` method.
+Receives the new value of the handle as its only parameter.  
+
+```cs
+var callbackSetting = Settings.GetHandle<int>("intSetting", "Title", "Description");
+callbackSetting.OnValueChanged = newValue => {
+	Logger.Message("Int setting received new value: " + newValue);
+};
+callbackSetting.Value = 3;
+```
 
 ### DisplayOrder
 This property allows handle display order to be different than their creation order. This is useful if part of your handles are created at a different time. Defaults to zero, and sorted in ascending order.
