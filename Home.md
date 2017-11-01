@@ -12,6 +12,8 @@ This wiki should help you get started with the library and highlight some common
 
 **[Introduction to Patching](https://github.com/UnlimitedHugs/RimworldHugsLib/wiki/Introduction-to-Patching)**: Hook into and modify and method in the game.
 
+**[Custom Tick Scheduling](https://github.com/UnlimitedHugs/RimworldHugsLib/wiki/Custom-Tick-Scheduling)**: Schedule efficient logic updates for your `Thing`s.
+
 **[Development Utilities](https://github.com/UnlimitedHugs/RimworldHugsLib/wiki/Development-Utilities)**: Tools to make mod development more enjoyable.
 
 ### Outdated material:
