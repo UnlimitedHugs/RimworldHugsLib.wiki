@@ -2,6 +2,8 @@
 
 *Visualized ticks of the Sparkweed plant from Remote Explosives (half speed)*
 
+**Notice:** this article describes tools found in the A18 (HugsLib 4.0) version of the library. While the tools can be found in previous versions, their older variants require various workarounds to be used safely.
+
 ## The Problem
 Ticking is an essential part of bringing your creations to life in Rimworld. The stock game offers 3 ticking intervals: 
 * **Normal**: 60 times a second (roughly every frame)
