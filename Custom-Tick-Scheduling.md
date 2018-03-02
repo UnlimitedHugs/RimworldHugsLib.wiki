@@ -81,7 +81,22 @@ Finally, both `DistributedTickScheduler` and `TickDelayScheduler` will respect g
 ## Related feature: `DoLaterScheduler`
 Accessed via `HugsLibController.Instance.DoLater`, this scheduler allows to run one-time callbacks at a future event.
 This is useful if code needs to be run from the main thread, or to wait for the next frame or tick.  
-Word of warning: do not schedule an event while the callback for that event is being called. Fix pending.
+A new callback can be rescheduled the moment it is invoked. This allows to keep a recurring event listener until it is no longer needed. This example waits for 60 frames:
+
+```cs
+var numFrames = 0;
+Action everyFrame = null;
+everyFrame = () => {
+	if (numFrames < 60) {
+		HugsLibController.Instance.DoLater.DoNextUpdate(everyFrame);
+		numFrames++;
+	} else {
+		// finally, do a thing
+	}
+};
+everyFrame();
+```
+
 ### `DoNextTick`
 Executes a callback at the start of the next game tick.
 ### `DoNextUpdate`
