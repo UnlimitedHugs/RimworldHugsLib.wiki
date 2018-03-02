@@ -77,3 +77,15 @@ HugsLibController.Instance.TickDelayScheduler.TryUnscheduleCallback(MyMethod);
 To have the ability to unregister a call, it is necessary to keep a reference to the delegate you registered, or to use a named method.
 
 Finally, both `DistributedTickScheduler` and `TickDelayScheduler` will respect game pausing and time acceleration, and will only work if a game is in progress.
+
+## Related feature: `DoLaterScheduler`
+Accessed via `HugsLibController.Instance.DoLater`, this scheduler allows to run one-time callbacks at a future event.
+This is useful if code needs to be run from the main thread, or to wait for the next frame or tick.
+### `DoNextTick`
+Executes a callback at the start of the next game tick.
+### `DoNextUpdate`
+Executes a callback at the start of the next frame (Unity Update).
+### `DoNextOnGUI`
+Executes a callback at the start of the next OnGUI event.
+### `DoNextMapLoaded`
+Executes a callback the next time a map has finished loading. Receives the loaded map instance as argument.
