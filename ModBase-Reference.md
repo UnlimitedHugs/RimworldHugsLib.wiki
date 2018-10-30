@@ -26,11 +26,17 @@ Returns the `ModSettingsPack` for your mod, from where you can get your `Setting
 ### HarmonyInstance
 All assemblies that declare a class that extends ModBase are automatically assigned a `HarmonyInstance` and their Harmony patches are applied. This is where the Harmony instance for each ModBase instance is stored.
 
-### HarmonyAutoPatch
+### <a name="autoPatch"></a> HarmonyAutoPatch
 Override this and return `false` if you don't want a `HarmonyInstance` to be automatically created and the patches in your assembly applied. Having multiple ModBase classes in your assembly will produce warnings if their `HarmonyAutoPatch` is not disabled, but your assembly will only be patched once.
 
 ## Events
 To receive events from the HugsLib controller the extending class must override the methods provided by `ModBase`. The following are the events that can be received:
+
+### <a name="earlyInitalize"></a> EarlyInitalize
+Called during `Verse.Mod` instantiation, and only if your class has the [`[EarlyInit]`](#user-content-earlyInit) attribute.  
+Nothing is yet loaded at this point, so you might want to place your initialization code in `Initialize`, instead- this method is mostly used for custom patching.  
+You will not receive any callbacks on `Update`, `FixedUpdate`, `OnGUI` and `SettingsChanged` until after the `Initialize` callback comes through.  
+`Initialize` will still be called at the normal time, regardless of the `[EarlyInit]` attribute.
 
 ### Initialize
 Called once when the mod is first initialized, closely after it is instantiated.  
@@ -99,3 +105,21 @@ Will not be called on the "select landing spot" world map.
 ### SettingsChanged
 Called after the player closes the Mod Settings dialog after changing any setting.  
 Note, that the setting changed may belong to another mod.
+
+## <a name="earlyInit"></a> [EarlyInit] Attribute
+Adding this attribute to you `ModBase` class will cause it to be instantiated at the earliest possible time- when `Verse.Mod` instances are being created. This also causes your Harmony patches to be applied earlier (assuming, your [HarmonyAutoPatch](#user-content-autoPatch) is `true`), which makes this a great way to patch vanilla loading and `Def` generation code.  
+The [`EarlyInitalize`](#user-content-earlyInitalize) method is called immediately after, but implementing it is optional.
+Keep in mind, that pretty much nothing outside of HugsLib is yet loaded at this point. You can already access your `Settings` object, but it might not be a good idea to create `SettingHandle`s here, since translation strings have not been loaded yet. Instead, you can make use of [`ValueExists`](https://github.com/UnlimitedHugs/RimworldHugsLib/wiki/Adding-Mod-Settings#valueexists) and [`PeekValue`](https://github.com/UnlimitedHugs/RimworldHugsLib/wiki/Adding-Mod-Settings#peekvalue) if you need to read one of your settings.
+
+```cs
+[EarlyInit]
+public class YourModController : ModBase {
+	public override string ModIdentifier {
+		get { return "MyModId"; }
+	}
+
+	public override void EarlyInitalize() {
+		Logger.Message("I am early!");
+	}
+}
+```
