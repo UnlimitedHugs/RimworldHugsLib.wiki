@@ -139,15 +139,21 @@ This is useful if you need to access the value of a setting before handles are c
 
 ## Custom setting types
 It is possible to create settings of complex types like lists and other data structures. The key is providing methods that will convert the data structure from and to its string representation. This is done by extending `HugsLib.Settings.SettingHandleConvertible` and using the new type as the type of a settings handle.  
+You can override the `ShouldBeSaved` and return `false` to prevent your object to be serialized and written to file- this is useful when the value is no longer `null`, but the object is still in its default state.  
 This example stores a serialized `List<int>` in a setting:
 
 ```cs
 public override void DefsLoaded() {
 	var custom = Settings.GetHandle<CustomHandleType>("customType", "Label", null);
+	if(custom .Value == null) custom.Value = new CustomHandleType();
 }
 private class CustomHandleType : SettingHandleConvertible {
 	public List<int> nums = new List<int>();
-
+	
+	public override bool ShouldBeSaved {
+		get { return nums.Count > 0; }
+	}
+	
 	public override void FromString(string settingValue) {
 		nums = settingValue.Split('|').Select(int.Parse).ToList();
 		Log.Message(nums.Join(","));
