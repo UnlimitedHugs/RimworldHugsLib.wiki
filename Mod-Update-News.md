@@ -14,7 +14,6 @@ To best capture the attention of the player, it's a good idea to trim the text c
 ## Requirements
 For a news item to be properly detected and displayed, two conditions must be satisfied:
 * Your mod must have a class that extends `ModBase` and overrides the `ModIdentifier` field. That mod identifier must match the one in the XML Def.
-* **OR** specify the folder name your mod is loaded from as your `modIdentifier`. In this case you will also have to provide a `Version.xml` file (see below). With this approach even mods without any dll files can provide update news to players.
 * The version of your assembly must match or exceed the version specified in your news item. If you choose not to increment the version of your assembly, you can specify the current version of your mod using the `overrideVersion` field in the `Version.xml` file, as explained in the [HugsLibChecker readme](https://github.com/UnlimitedHugs/RimworldHugsLibChecker/blob/master/README.md).
 
 ## Example
@@ -47,7 +46,7 @@ Here's an example of a `ModName/Defs/UpdateFeatureDefs/UpdateFeatures.xml` file 
 When entering the game, the news dialog should look [something like this](http://i.imgur.com/dGDhfVG.png).
 
 `defName`: The news Defs still require unique names to work, even though they are not used by the system.  
-`modIdentifier`: The `ModIdentifier` of your `ModBase` class, or the name of the folder your mod is loaded from.  
+`modIdentifier`: The `ModIdentifier` of your `ModBase` class.  
 `modNameReadable`: The name of the mod, as it will be displayed in the news dialog.  
 `linkUrl`: An optional link to your mod's forum or workshop page.  
 `assemblyVersion`: The minimum version of your mod that will trigger this news item to be displayed.  
