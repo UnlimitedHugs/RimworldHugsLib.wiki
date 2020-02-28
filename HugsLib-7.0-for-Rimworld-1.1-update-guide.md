@@ -58,8 +58,8 @@ Did you know we had that? I bet you didn't. I was not using it and apparently no
 
 Some things have been marked as deprecated. These still fully work, but should be replaced when possible, as they will be removed during the next major update (Rimworld 1.2).
 
-- **`ModBase.EarlyInitalize`  and `ModBase.Initialize`**
-  The first one has a typo, and the second will be renamed to `StaticInitialize` for clarity.
+- **`ModBase.EarlyInitalize`**  
+  Added a new method to fix the typo.
 
 - **`MapComponentUtility.EnsureIsActive`**
   Map components are now automatically injected by the game, including the ones added after map creation.
