@@ -6,7 +6,13 @@ The various HugsLib wiki pages will be updated with the new changes eventually, 
 
 ## Critical changes
 
-### Changes to`SettingHandleConvertible` values must be saved manually
+### Harmony no longer distributed with HugsLib, must be loaded as a separate mod
+
+Due to critical compatibility issues, the Harmony assembly file can no longer be distributed with HugsLib. Harmony is now available as a separate mod that must be installed by the players along with HugsLib.  
+If your mod has a dependency on HugsLib, you can add another dependency on the Harmony mod, but that is not strictly necessary- HugsLib already takes care of that. When publishing, it's not recommended to include the Harmony dll file with your mod, as it would not be used anyway.  
+Harmony in standalone mod form can be downloaded here: https://github.com/pardeike/Harmony/releases/latest
+
+### Changes to `SettingHandleConvertible` values must be saved manually
 
 This used to be the case before, but now simply calling `ModSettingsManager.SaveChanges()` will not save custom handle values- assuming no other setting values were modified. This happens because `SettingHandle` has no way to detect changes in a reference-type value.
 
