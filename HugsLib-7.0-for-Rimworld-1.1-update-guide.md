@@ -10,7 +10,7 @@ The various HugsLib wiki pages will be updated with the new changes eventually, 
 
 Due to critical compatibility issues, the Harmony assembly file can no longer be distributed with HugsLib. Harmony is now available as a separate mod that must be installed by the players along with HugsLib.  
 If your mod has a dependency on HugsLib, you can add another dependency on the Harmony mod, but that is not strictly necessary- HugsLib already takes care of that. When publishing, it's not recommended to include the Harmony dll file with your mod, as it would not be used anyway.  
-Harmony in standalone mod form can be downloaded here: https://github.com/pardeike/Harmony/releases/latest
+Harmony in standalone mod form can be downloaded here: https://github.com/pardeike/HarmonyRimWorld/releases
 
 ### Changes to `SettingHandleConvertible` values must be saved manually
 
