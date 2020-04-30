@@ -18,7 +18,11 @@ public class SettingTest : ModBase {
 	}
 	private SettingHandle<bool> toggle;
 	public override void DefsLoaded() {
-		toggle = Settings.GetHandle<bool>("myToggle", "toggleSetting_title".Translate(), "toggleSetting_desc".Translate(), false);
+		toggle = Settings.GetHandle<bool>(
+			"myToggle", 
+			"toggleSetting_title".Translate(), 
+			"toggleSetting_desc".Translate(), 
+			false);
 	}
 }
 ```
@@ -49,7 +53,11 @@ The following example creates an enum setting with 3 options:
 ```cs
 private enum HandleEnum { DefaultValue, ValueOne, ValueTwo }
 public override void DefsLoaded() {
-	var enumHandle = Settings.GetHandle("enumThing", "enumSetting_title".Translate(), "enumSetting_desc".Translate(), HandleEnum.DefaultValue, null, "enumSetting_");
+	var enumHandle = Settings.GetHandle("enumThing", 
+		"enumSetting_title".Translate(), 
+		"enumSetting_desc".Translate(), 
+		HandleEnum.DefaultValue, 
+		null, "enumSetting_");
 }
 ```
 
