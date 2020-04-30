@@ -3,11 +3,12 @@ One of the main features of HugsLib is the ability for mods to add persistent se
 Settings can come in a variety of types- the library has built-in controls for `bool`, `int`, `string` and `Enum`. Every other type will be treated as `string`, unless `CustomDrawer` is used (see below);  
 The easiest approach to adding settings is defining a class that extends `HugsLib.ModBase`. All extending classes have the property `Settings` that contains the `SettingsHandle`s for that mod.  
 Note, that setting values are stored as strings by their `Name` identifier, and have no known type until they are claimed by the mod that defined them.  
-The settings XML file is stored in the user profile folder. The default location on a Windows system on A16 is `%USERPROFILE%/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/HugsLib/ModSettings.xml`. Note, that settings matching their default value are not saved to the file.
+The settings XML file is stored in the user profile folder. The default location on a Windows system on A16 is `%USERPROFILE%/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/HugsLib/ModSettings.xml`.  
+Settings values matching their default are not written to the file. 
 
 ## Basic usage
-Retrieving and creating a setting value is done using the same method. In doing so a title and optional description must be provided for the Mod Settings dialog. This is best done during the `ModBase.DefsLoaded` callback, because this will give the setting handle the properly translated title and description after the player changes the game language.  
-Each setting only needs to be requested once, because the `SettingHandle` returned will be automatically updated with new values as the setting changes.  
+Retrieving and creating a setting value is done using the same method. This is best done during the `ModBase.DefsLoaded` callback, because this will give the setting handle the properly translated title and description after the player changes the game language. Titles and descriptions are used in the Mod Settings dialog to present the setting to the user.  
+Each setting only needs to be requested once, because `SettingHandle`s are automatically updated with new values when modified by the user.  
 This example creates a boolean toggle setting:
 
 ```cs
@@ -26,6 +27,7 @@ public class SettingTest : ModBase {
 2. The second parameter is the title that will display next to the control in the settings dialog. It is best to keep the title short so that the player has an easier time skimming through the menu. What the setting does should be explained in the description.  
 3. The third parameter is the setting description, displayed as a tooltip when hovering over the setting title or control in the settings dialog. The description can be `null`, in which case the tooltip will not be displayed.  
 4. The fourth parameter is the default value, which is the starting value of the setting, the value the setting will be reset to, and the fallback value if the setting fails to load for any reason.  
+ Since default values of settings are not stored, changing the default value of a setting will change the `Value` of the setting if the player has not modified it.  
 
 Using `string.Translate` to populate the title and description is optional, but a good practice.
 
@@ -82,17 +84,25 @@ This is a great one. A method that allows the mod to draw its own settings contr
 This is useful for creating settings for custom data types or just making buttons to execute a certain action.  
 Make sure to assign `SettingHandle.Value` when the setting changes so that it may be properly saved.
 
-### NeverVisible
-When set to `true`, this handle will never appear in the settings menu and cannot be reset using the "Reset all" button. This is useful for storing custom serialized data structures that should be independent of save files.
-
-### Unsaved
-When `true`, this handle will not be saved to the XML file. Useful in conjunction with `CustomDrawer` for placing buttons in the settings menu.
-
-### SpinnerIncrement
-Useful for `int` handles. Specifies by how much the + and - buttons should change the setting value.
+### CustomDrawerFullWidth
+This is `CustomDrawer`, but with even more power. When a delegate is assigned to to this property, it will take over all drawing of the handle in the Mod Settings menu. This will replace the title label, the mouseover highlighting and the hover menu. Refer to the method documentation in your IDE if you want to replicate those features.
 
 ### CustomDrawerHeight
 When using CustomDrawer this is useful to expand the height of the setting entry in the Menu. The default height is 32px.
+
+### NeverVisible
+When set to `true`, this handle will never appear in the settings menu. This is useful for storing custom serialized data structures that should be independent of save files.  
+Note, that the setting can still be reset when the player resets all settings for your mod while having the "Include hidden settings" toggle checked. It's a good idea to provide a title for this reason- it appear in the tooltip of the toggle.
+
+### Unsaved
+When `true`, this handle will not be saved to the XML file. Useful in conjunction with `CustomDrawer` for placing buttons in the settings menu. Note, that this will also remove the reset option from the context menu of the handle.
+
+### CanBeReset
+Defaults to `true`. When enabled, the handle will have a reset option in its context menu which will set it to its default value.  
+It's a good idea to set this to `false` only if you are using the setting to store important data- like player progress or achievements.
+
+### SpinnerIncrement
+Useful for `int` handles. Specifies by how much the + and - buttons should change the setting value.
 
 ### OnValueChanged
 A delegate that gets called each time the value of the setting it is assigned to changes. This goes for manual assignment, changing the setting in the Mod Settings dialog, or resetting it to default. The delegate is invoked immediately after the value change, and does not wait for the settings dialog to be closed.  
@@ -110,6 +120,24 @@ callbackSetting.Value = 3;
 ### DisplayOrder
 This property allows handle display order to be different than their creation order. This is useful if part of your handles are created at a different time. Defaults to zero, and sorted in ascending order.
 It's still recommended to create all handles at game startup, so that they may be visible to the player if he opens the settings before loading a game.
+
+### HasUnsavedChanges
+This property is important when changing setting values from code. For regular settings, it will be set to `true` automatically whenever the handle `Value` changes. When changing `SettingHandleConvertible` handles, however, it should be set to `true` manually.  
+The property value affects saving: if none of the settings have `HasUnsavedChanges` set to true, nothing will be saved. Also, your `ModBase.SettingsChanged` callback will only be called if at least one of your settings has `HasUnsavedChanges` set to true whenever settings are saved to disk.
+
+### ContextMenuEntries
+These are custom actions that you can assign to your handle to be shown whenever its context menu is opened (the hovering hamburger menu button is clicked).  
+A good use for these are preset values- this both gives the player a limited set of options and lets them set the value freely if they choose to:
+
+```cs
+var dangerLevel = Settings.GetHandle("dangerLevel", "Danger level", "Description here...", 
+    0, Validators.IntRangeValidator(0, 100));
+dangerLevel.ContextMenuEntries = new[] {
+    new ContextMenuEntry("Preset: Low", () => dangerLevel.Value = 10),
+    new ContextMenuEntry("Preset: Medium", () => dangerLevel.Value = 50),
+    new ContextMenuEntry("Preset: High", () => dangerLevel.Value = 80)
+};
+``` 
 
 ## Settings for non-library mods
 Mods that don't create a class extending `ModBase` can still make use of custom settings. This is done by requesting a `ModSettingsPack` from the settings manager:
@@ -136,6 +164,9 @@ Useful in conjunction with `PeekValue`.
 ### PeekValue
 Returns the string value of a setting. If the value has already been claimed by a handle, returns the value of the handle, otherwise returns the loaded value.  
 This is useful if you need to access the value of a setting before handles are created, or if you are looking for a setting created by another mod.
+
+### ContextMenuEntries
+See `SettingHandle.ContextMenuEntries` above. Same principle, but for an entire category of settings.
 
 ## Custom setting types
 It is possible to create settings of complex types like lists and other data structures. The key is providing methods that will convert the data structure from and to its string representation. This is done by extending `HugsLib.Settings.SettingHandleConvertible` and using the new type as the type of a settings handle.  
@@ -168,10 +199,10 @@ private class CustomHandleType : SettingHandleConvertible {
 If an exception is raised in either method, an error is displayed in the console and the handle value is reset to its default.
 
 For the custom data type to be useful, the handle should use `CustomDrawer` to draw a special control.  
-Alternatively, `NeverVisible` could be used to create a hidden setting to store some kind of user data. For this purpose a special call can be made- `HugsLibController.SettingsManager.SaveChanges();`  
-It's a good idea to use it sparingly, because disk activity is involved and all other mods are notified via the `ModBase.SettingsChanged` event.
+Alternatively, `NeverVisible` could be used to create a hidden setting to store some kind of user data. Since `SettingHandle` can't detect changes in your custom value, it's a good idea to either set `HasUnsavedChanges` to `true`, or call `ForceSaveChanges` on the handle. In the first case the setting will be saved to file on game exit, the second will save the settings file immediately (use sparingly, since disk activity is involved).
 
-**Important:** It is recommended to use `null` as the default value for handles with custom data types to prevent both `Value` and `DefaultValue` from referencing the same object.
+**Important:** It is recommended to use `null` as the default value for handles with custom data types to prevent both `Value` and `DefaultValue` from referencing the same object.  
+ Be sure to check the value for null when accessing it- if `CanBeReset` is `true`, the player can reset your setting at any time.
 
 ### Serialization utilities
 While you can serialize your values manually, there are two utility methods that can be used to automatically serialize and de-serialize a custom setting value. These are especially useful if you are working with multiple fields of different types.  
