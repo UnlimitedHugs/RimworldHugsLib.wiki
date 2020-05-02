@@ -14,7 +14,10 @@ This wiki should help you get started with the library and highlight some common
 
 **[Quickstarter](https://github.com/UnlimitedHugs/RimworldHugsLib/wiki/Quickstarter)**: Automatically load or generate a map when the game starts.
 
-### Outdated material:
+## Update Notes
+[HugsLib 7.0 for Rimworld 1.1 update guide](https://github.com/UnlimitedHugs/RimworldHugsLib/wiki/HugsLib-7.0-for-Rimworld-1.1-update-guide)
+
+### Outdated material
 [World Data Storage](https://github.com/UnlimitedHugs/RimworldHugsLib/wiki/World-data-storage) (pre-1.0): A system to store mod data in a save file independently of individual maps.  
 
 [Detouring](https://github.com/UnlimitedHugs/RimworldHugsLib/wiki/Detouring) (A16): Replace methods in the base game with your own. This system has been replaced by the Harmony library- see "Introduction to Patching" above on how to migrate your detours.
