@@ -1,5 +1,7 @@
+![Example](https://i.imgur.com/x4XSud6.png)
+
 The library allows mods to create short update news items to displayed to the player. Each item is tied to a specific version of the mod and is displayed only once.  
-News items from different mods are displayed together in the "New Mod Features" dialog that appears after a map has been loaded. [Example](http://i.imgur.com/0k6igKb.png).  
+News items from different mods are displayed together in the "New Mod Features" dialog that appears after a game has been loaded.  
 News item content supports [Unity rich text](https://docs.unity3d.com/Manual/StyledText.html), has some basic formatting options and can contain images.
 
 All available news items for loaded mods can be viewed with a button in the Mod Settings dialog.
@@ -11,10 +13,8 @@ The easiest way to decide whether a recent change in your mod should be highligh
 Generally, only significant additions to their favorite mods are of interest to them, and they are likely to just hit the "Close" button if they run into a blob of text.
 To best capture the attention of the player, it's a good idea to trim the text content down to a bare minimum and include relevant images, if possible.
 
-## Requirements
-For a news item to be properly detected and displayed, two conditions must be satisfied:
-* Your mod must have a class that extends `ModBase` and overrides the `ModIdentifier` field. That mod identifier must match the one in the XML Def.
-* The version of your assembly must match or exceed the version specified in your news item. If you choose not to increment the version of your assembly, you can specify the current version of your mod using the `overrideVersion` field in the `Version.xml` file, as explained in the [HugsLibChecker readme](https://github.com/UnlimitedHugs/RimworldHugsLibChecker/blob/master/README.md).
+## Non-library mod support
+In version 7.0 (Rimworld 1.1), HugsLib added support for update news provided by mods that do not depend on HugsLib. This is achieved by placing news def XML files in the `/News` folder instead of the `/Defs` folder, which prevents the defs from being processed by the game when HugsLib is not loaded.   
 
 ## Example
 News items are added by creating an XML file that contains defs of the `UpdateFeatureDef` type.
@@ -46,11 +46,15 @@ Here's an example of a `ModName/Defs/UpdateFeatureDefs/UpdateFeatures.xml` file 
 When entering the game, the news dialog should look [something like this](http://i.imgur.com/dGDhfVG.png).
 
 `defName`: The news Defs still require unique names to work, even though they are not used by the system.  
-`modIdentifier`: The `ModIdentifier` of your `ModBase` class.  
+`modIdentifier`: Uniquely identifies news items added by your mod. Used to store the latest seen news item by the player, as well as ignored news providers. It's a good idea to never change this once chosen. If not specified, your mod's PackageId is used.  
 `modNameReadable`: The name of the mod, as it will be displayed in the news dialog.  
 `linkUrl`: An optional link to your mod's forum or workshop page.  
-`assemblyVersion`: The minimum version of your mod that will trigger this news item to be displayed.  
-`content`: The text of your news item. Can contain additional formatting markers (see below). When adding rich text tags, encode tags using [HTML Entities](http://www.w3schools.com/html/html_entities.asp) or enclose the whole text with a [CDATA](https://www.w3.org/TR/REC-xml/#sec-cdata-sect).
+`assemblyVersion`: A version number to associate the news item with. News items are sorted based on their version number, and only a higher unread news items version will cause the news dialog to open.  
+Since version 7.0, HugsLib no longer requires the version of your mod's dll file to be equal or greater to a news item's `assemblyVersion` for it to be displayed.  
+`content`: The text of your news item. Can contain additional formatting markers (see below). When adding rich text tags, encode tags using [HTML Entities](http://www.w3schools.com/html/html_entities.asp) or enclose the whole text in a [CDATA](https://www.w3.org/TR/REC-xml/#sec-cdata-sect) section.  
+`trimWhitespace`: Defaults to `true`. When enabled, whitespace (spaces, newlines, tabs) are removed from the beginning and end of content sections. This allows to arrange the content in a more readable fashion in the XML file.  
+`targetAudience`: Specifies if the news item should appear to first-time players of your mod. Possible values: `ReturningPlayers` (default), `NewPlayers`, `AllPlayers`.  
+You might want to change this if one of your items is a tutorial fo new players. Otherwise, it is best to leave the default value and not show past update news to first-timers- they generally don't care and will pick up on major features as they play. The hidden items are still available to all players when accessed manually via the Mod Settings button.
 
 ## Formatting options
 Adding formatting markers to news item text allows to insert images and add captions for them. The system is fairly rudimentary, but in conjunction with rich text should be all that is needed to get the point across to the player.
@@ -61,12 +65,20 @@ Paragraph example: `One|Two|Three`
 
 ### Image sequence (img:)
 The pipe character immediately followed by `img:` and an image resource name will insert an image into the text.  
-This can be an image from your own mod's Textures folder, or a texture from the base game. When using your own images, the path is relative to your Textures folder. The extension of the file should not be included.  
+Images should be placed under the `/News` folder to ensure that they are not loaded by the game on startup- this saves both loading time and memory. The file name should be specified without the extension, for example `/News/pics/cat.png` can be loaded with `img:pics/cat`.  
+It is also possible to load images from the `/Textures` folder. This is useful when you are using the image elsewhere in your mod as a texture. Just specifying the path relative to the `/Textures` folder will work. E.g.: `/Textures/cat.png` loads with `img:cat`. The same approach also works with resources built into the base game.
+
 Several images can be displayed in a horizontal sequence by separating their name with a comma.  
 Example: `img:imgOne,imgTwo,imgThree`
 
-Images are displayed at full size and are loaded by the game only once the news dialog opens. This makes it possible for mods to include images that are used exclusively in news items without adding to the game load time or memory footprint.
+The maximum width of the content area is 572 pixels. Wider images will be cropped.
 
 ### Image caption (caption:)
 The pipe character immediately followed by `caption:` allows to append a block of text to the right side of an image or image sequence. The text will be aligned vertically to the image, and the height of the block will be limited by the height of the image.  
 Example: `img:imageName|caption:This is a caption.`
+
+## Dev mode tools
+When dev mode is enabled, a hamburger menu button appears in the title of each update news entry. The menu contains tools to interact with the update news system: setting the last seen news item version for your mod, opening the news popup and setting the "new player" status.  
+Pressing the F5 key will reload all news defs, which is very handy when composing news content.
+
+All of these tools are only available in the extended update news window available via Options > Mod Options > All mod update news. There is also a keyboard shortcut for opening the window, although it is unassigned by default.
