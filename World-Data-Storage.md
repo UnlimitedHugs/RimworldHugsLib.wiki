@@ -1,3 +1,23 @@
+***
+## Deprecation notice
+The recent versions of Rimworld now offer more convenient and performant ways of storing world-specific data: `WorldComponent` and `GameComponent`. It is recommend to transition your stored data to one of those, as `UtilityWorldObject`s will be removed in the next major HugsLib update (to Rimworld 1.2, presumably).   
+Here's a `WorldComponent` Example:  
+  ```C#
+  // definition
+  public class WorldData : WorldComponent {
+      private int data;
+      public WorldData(World world) : base(world) {
+      }
+      public override void ExposeData() {
+          Scribe_Values.Look(ref data, "data");
+      }
+  }
+
+  // access
+  var worldData = Find.World.GetComponent<WorldData>()
+  ```
+***
+
 `UtilityWorldObject`-s are a convenient and reliable way to store map-independent mod data within a save file.  
 Before A16 `MapComponent`-s used to be the go-to method for receiving events and storing mod data. With the advent of simultaneously active maps, however, they are no longer reliable- every active map will create its own instance of a component and any components are lost when the player abandons a map.
 
