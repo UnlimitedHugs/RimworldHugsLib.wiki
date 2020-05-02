@@ -88,15 +88,15 @@ Settings.GetHandle("intSpinner", "title", "desc", 0, Validators.IntRangeValidato
 An optional method that should return `true` when the setting should be displayed in the menu. Useful for settings that should appear only in Dev mode or settings dependent on the values of other settings.
 
 ### CustomDrawer
-This is a great one. A method that allows the mod to draw its own settings control to be displayed in the Mod Settings menu. It receives a `Rect` argument- the screen area to do the drawing in, and must return a `bool` to indicate if the setting has changed.  
-This is useful for creating settings for custom data types or just making buttons to execute a certain action.  
+For some settings, the few basic editing controls will not be enough. Perhaps you will want a slider for your `int` setting, a dropdown list with changing options, or, perhaps, you would prefer a button that opens a custom window for editing the value. Assigning a delegate to this property allows setting handle owners to draw their own control to be displayed in the Mod Settings menu. The delegate receives a `Rect` argument- the screen area to do the drawing in, and must return a `bool` to indicate if the setting has changed during the current update.  
 Make sure to assign `SettingHandle.Value` when the setting changes so that it may be properly saved.
 
 ### CustomDrawerFullWidth
-This is `CustomDrawer`, but with even more power. When a delegate is assigned to to this property, it will take over all drawing of the handle in the Mod Settings menu. This will replace the title label, the mouseover highlighting and the hover menu. Refer to the method documentation in your IDE if you want to replicate those features.
+This is `CustomDrawer`, but with even more power. When a delegate is assigned to to this property, it will take over all drawing of the handle in the Mod Settings menu. This will replace the title label, the editing control and the hover menu.  
+The replaced controls are easy to recreate: the editing control occupies the exact right half of the rectangle (try `Rect.RightHalf`), the rest is the label, with `Text.Anchor = TextAnchor.MiddleLeft`. The hover menu can be drawn with `ModSettingsWidgets.DrawHandleHoverMenu`.
 
 ### CustomDrawerHeight
-When using CustomDrawer this is useful to expand the height of the setting entry in the Menu. The default height is 32px.
+When using `CustomDrawer` or `CustomDrawerFullWidth`, this property can be used to expand the height of the setting entry. The default height is 32px.
 
 ### NeverVisible
 When set to `true`, this handle will never appear in the settings menu. This is useful for storing custom serialized data structures that should be independent of save files.  
