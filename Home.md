@@ -6,8 +6,6 @@ This wiki should help you get started with the library and highlight some common
 
 **[Adding Mod Settings](https://github.com/UnlimitedHugs/RimworldHugsLib/wiki/Adding-mod-settings)**: Easily add custom settings to your mod for the player to modify.  
 
-**[World Data Storage](https://github.com/UnlimitedHugs/RimworldHugsLib/wiki/World-data-storage)**: A system to store mod data in a save file independently of individual maps.  
-
 **[Mod Update News](https://github.com/UnlimitedHugs/RimworldHugsLib/wiki/Mod-update-news)**: Notify the player about major changes to your mod.
 
 **[Introduction to Patching](https://github.com/UnlimitedHugs/RimworldHugsLib/wiki/Introduction-to-Patching)**: Hook into and modify and method in the game.
@@ -17,6 +15,8 @@ This wiki should help you get started with the library and highlight some common
 **[Quickstarter](https://github.com/UnlimitedHugs/RimworldHugsLib/wiki/Quickstarter)**: Automatically load or generate a map when the game starts.
 
 ### Outdated material:
+[World Data Storage](https://github.com/UnlimitedHugs/RimworldHugsLib/wiki/World-data-storage) (pre-1.0): A system to store mod data in a save file independently of individual maps.  
+
 [Detouring](https://github.com/UnlimitedHugs/RimworldHugsLib/wiki/Detouring) (A16): Replace methods in the base game with your own. This system has been replaced by the Harmony library- see "Introduction to Patching" above on how to migrate your detours.
 
 [GUI Injection](https://github.com/UnlimitedHugs/RimworldHugsLib/wiki/GUI-injection) (A16): Add callbacks to the drawing method of any window in the game. This system has been replaced by patching- see the "Introduction to Patching" page above on how to convert existing injections to patches.  
