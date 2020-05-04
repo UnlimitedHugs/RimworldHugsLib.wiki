@@ -106,6 +106,11 @@ Will not be called on the "select landing spot" world map.
 Called after the player closes the Mod Settings dialog after changing any setting.  
 Note, that the setting changed may belong to another mod.
 
+### ApplicationQuit
+Called before the game process shuts down. This is a good place to update any non-critical mod setting values or write any custom data files.  
+"Quit to OS", clicking the "X" button on the window, and pressing Alt+F4 all execute this event. There are still ways to forcibly terminate the game process, as well as the possibility of a crash, so this callback is not 100% reliable.  
+Modified mod settings are automatically saved *after* this call.
+
 ## <a name="earlyInit"></a> [EarlyInit] Attribute
 Adding this attribute to you `ModBase` class will cause it to be instantiated at the earliest possible time- when `Verse.Mod` instances are being created. This also causes your Harmony patches to be applied earlier (assuming, your [HarmonyAutoPatch](#user-content-autoPatch) is `true`), which makes this a great way to patch vanilla loading and `Def` generation code.  
 The [`EarlyInitalize`](#user-content-earlyInitalize) method is called immediately after, but implementing it is optional.
