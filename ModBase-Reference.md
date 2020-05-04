@@ -23,6 +23,9 @@ This property is no longer useful as of A17, since the game restarts when the mo
 ### Settings
 Returns the `ModSettingsPack` for your mod, from where you can get your `SettingsHandle`s. See the wiki page of creating configurable settings for more information.
 
+### ModContentPack
+Returns the `ModContentPack` for your mod. This can be used to access the name and PackageId, as well as loading custom files from your mod's directory.
+
 ### HarmonyInstance
 All assemblies that declare a class that extends ModBase are automatically assigned a `HarmonyInstance` and their Harmony patches are applied. This is where the Harmony instance for each ModBase instance is stored.
 
