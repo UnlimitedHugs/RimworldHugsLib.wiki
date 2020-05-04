@@ -8,5 +8,4 @@ All methods require a PackageId argument. If you have a `ModBase`-extending clas
 Returns true, if this run of game is the first time the specified mod PackageId was spotted- namely, loaded together with HugsLib.
 
 ### ToggleFirstTimeSeen
-Manually marks a mod PackageId as `FirstTimeSeen`, or not. This is mostly useful to testing purposes.  
-Existing first/last seen times are reset in the process.
+Manually marks a mod PackageId as `FirstTimeSeen`, or not. This is mostly useful to testing purposes.
