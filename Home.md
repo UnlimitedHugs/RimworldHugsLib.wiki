@@ -14,7 +14,7 @@ This wiki should help you get started with the library and highlight some common
 
 **[Quickstarter](https://github.com/UnlimitedHugs/RimworldHugsLib/wiki/Quickstarter)**: Automatically load or generate a map when the game starts.
 
-**[Requiring a minimum HugsLib version](https://github.com/UnlimitedHugs/RimworldHugsLib/wiki/Requiring-a-minimum-HugsLib-version)**: Safely use new library features.
+**[Requiring a Minimum HugsLib Version](https://github.com/UnlimitedHugs/RimworldHugsLib/wiki/Requiring-a-Minimum-HugsLib-Version)**: Safely use new library features.
 
 ## Update Notes
 [HugsLib 7.0 for Rimworld 1.1 update guide](https://github.com/UnlimitedHugs/RimworldHugsLib/wiki/HugsLib-7.0-for-Rimworld-1.1-update-guide)
