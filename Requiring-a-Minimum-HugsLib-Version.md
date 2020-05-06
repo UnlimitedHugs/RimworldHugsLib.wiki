@@ -7,7 +7,7 @@ To specify a minimum HugsLib version, add a `/About/Version.xml` file with the f
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <VersionInfo>
-	<requiredLibraryVersion>7.2.0</requiredLibraryVersion>
+	<requiredLibraryVersion>8.0.0</requiredLibraryVersion>
 </VersionInfo>
 ```
 Replace the `requiredLibraryVersion` tag contents as needed.
