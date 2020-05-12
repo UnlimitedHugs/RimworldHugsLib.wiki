@@ -19,6 +19,8 @@ This wiki should help you get started with the library and highlight some common
 **[Mod Spotter](https://github.com/UnlimitedHugs/RimworldHugsLib/wiki/Mod-Spotter)**: Identify first-time players of your mod.
 
 ## Update Notes
+[HugsLib 7.2 Update Notes](https://github.com/UnlimitedHugs/RimworldHugsLib/wiki/HugsLib-7.2-Update-Notes)
+
 [HugsLib 7.0 for Rimworld 1.1 update guide](https://github.com/UnlimitedHugs/RimworldHugsLib/wiki/HugsLib-7.0-for-Rimworld-1.1-update-guide)
 
 ### Outdated material
