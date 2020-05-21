@@ -31,7 +31,8 @@ This update contains no breaking changes and should not require recompiling any 
 - **`ModBase.ApplicationQuit` event**: Called when the game is about to exit. See the updated [wiki page](https://github.com/UnlimitedHugs/RimworldHugsLib/wiki/ModBase-Reference/_edit#applicationquit) for details.
 - **HugsLib version check**: Mods can specify a minimum version of the library they require. The player will be shown an update prompt if the requirement is not met. See the new [wiki page](https://github.com/UnlimitedHugs/RimworldHugsLib/wiki/Requiring-a-minimum-HugsLib-version) for details.  
 This feature has been moved from the now defunct [HugsLib checker](https://github.com/UnlimitedHugs/RimworldHugsLibChecker).
-- **Slight OnGUI event timing change**: One of the additions in this update required the OnGUI event hook to be moved to a later point. This might affect mods that interact with the map or world camera during the OnGUI callback, but any issues are unlikely.
+- ~**Slight OnGUI event timing change**~: One of the additions in this update required the OnGUI event hook to be moved to a later point. This might affect mods that interact with the map or world camera during the OnGUI callback, but any issues are unlikely.  
+*7.2.1 update: this change has been reverted: the timing change had other unintended side effects.*
 - **Manifest.xml version in log publisher**: If your mod is using the `About/Manifest.xml` for versioning (hey Fluffy), that version will now appear in the log publisher with an `[mv:1.2.3]` tag.
 - **Full paths for nested patches**: The log publisher will now include the full paths to nested patched methods. What used to be reported as `<>c.<MakeNewToils>b__4_2` now becomes `JobDriver_Repair.<>c.<MakeNewToils>b__4_2`. Contributed by LecrisUT.
 - **Fixed log publisher on MacOS**
