@@ -69,7 +69,7 @@ The fifth parameter (`null` in the example) is the optional validator method tha
 When the player closes the Mod Settings dialog after changing any setting, the `ModBase.SettingsChanged` method is called for all mods.  
 Depending on what your settings do, it may not even be necessary to override it, however. Requesting the handles and reading their `Value` property wherever it is needed may be enough, since the handle values are automatically updated.
 
-## SettingsHandle reference
+## SettingHandle reference
 These are additional properties in `SettingHandle` that allow for specific configuration after the handle has been created.
 
 ### Name
@@ -112,15 +112,15 @@ It's a good idea to set this to `false` only if you are using the setting to sto
 ### SpinnerIncrement
 Useful for `int` handles. Specifies by how much the + and - buttons should change the setting value.
 
-### OnValueChanged
-A delegate that gets called each time the value of the setting it is assigned to changes. This goes for manual assignment, changing the setting in the Mod Settings dialog, or resetting it to default. The delegate is invoked immediately after the value change, and does not wait for the settings dialog to be closed.  
-`OnValueChanged` can be used in addition to overriding the `SettingsChanged` method.
-Receives the new value of the handle as its only parameter.  
+### ValueChanged
+An event that is dispatched each time the `Value` of the handle changes. This goes for manual assignment, changing the setting in the Mod Settings dialog, or resetting it to default. The event is raised immediately after the value change, and does not wait for the settings dialog to be closed.  
+`ValueChanged` can be used in addition to overriding the `SettingsChanged` method.
+The callback receives the changed handle as its only parameter. To get the new value during the callback, you can either capture the handle, or cast the argument received by the callback to the specific type: `((SettingHandle<int>)handle).Value`.  
 
 ```cs
 var callbackSetting = Settings.GetHandle<int>("intSetting", "Title", "Description");
-callbackSetting.OnValueChanged = newValue => {
-	Logger.Message("Int setting received new value: " + newValue);
+callbackSetting.ValueChanged += handle => {
+	Logger.Message("Int setting received new value: " + callbackSetting.Value);
 };
 callbackSetting.Value = 3;
 ```
