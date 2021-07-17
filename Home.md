@@ -23,6 +23,8 @@ This wiki should help you get started with the library and highlight some common
 
 [HugsLib 7.0 for Rimworld 1.1 update guide](https://github.com/UnlimitedHugs/RimworldHugsLib/wiki/HugsLib-7.0-for-Rimworld-1.1-update-guide)
 
+[HugsLib 9.0 for Rimworld 1.3 API Changes](https://github.com/UnlimitedHugs/RimworldHugsLib/wiki/HugsLib-9.0-for-Rimworld-1.3-API-Changes)
+
 ### Outdated material
 [World Data Storage](https://github.com/UnlimitedHugs/RimworldHugsLib/wiki/World-data-storage) (pre-1.0): A system to store mod data in a save file independently of individual maps.  
 
